@@ -1,0 +1,53 @@
+<form class="contact-form">
+	<div class="form-row">
+		<div class="field">
+			<label for="visitor-name">Your name</label>
+			<input id="visitor-name" name="name" autocomplete="name" required />
+		</div>
+		<div class="field">
+			<label for="visitor-email">Email address</label>
+			<input
+				id="visitor-email"
+				name="email"
+				type="email"
+				autocomplete="email"
+				required
+			/>
+		</div>
+	</div>
+	<div class="field">
+		<label for="visitor-topic">What can we help with?</label>
+		<select id="visitor-topic" name="topic" required>
+			<option value="" selected disabled>Choose a topic</option>
+			<option value="landmarks">Landmarks &amp; heritage</option>
+			<option value="festivals">Festivals &amp; cultural calendar</option>
+			<option value="mount-apo">Mount Apo &amp; nature travel</option>
+			<option value="accessibility">Accessibility &amp; other questions</option>
+		</select>
+	</div>
+	<div class="field">
+		<label for="visitor-message">Your message</label>
+		<textarea
+			id="visitor-message"
+			name="message"
+			placeholder="Tell us what you’re planning..."
+			required
+		></textarea>
+	</div>
+	<p class="form-note">
+		This demonstration form is not connected to a live inbox. Please confirm current travel details with official local sources.
+	</p>
+	<p class="form-note" data-form-status role="status" aria-live="polite"></p>
+	<button class="button" type="submit">Preview inquiry <span aria-hidden="true">→</span></button>
+</form>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('.contact-form');
+	const status = form?.querySelector<HTMLElement>('[data-form-status]');
+
+	form?.addEventListener('submit', (event) => {
+		event.preventDefault();
+		if (!form.reportValidity()) return;
+		if (status) status.textContent = 'Thanks for testing the form. No message was sent because this demo is not connected to an inbox.';
+	});
+</script>

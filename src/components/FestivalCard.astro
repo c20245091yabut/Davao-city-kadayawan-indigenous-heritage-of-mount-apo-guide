@@ -1,0 +1,26 @@
+---
+interface Props {
+	festival: {
+		name: string;
+		date: string;
+		category: string;
+		description: string;
+		image: string;
+		alt: string;
+	};
+}
+
+const { festival } = Astro.props;
+---
+
+<article class="festival-card reveal">
+	<div class="card-image-wrap">
+		<img class="card-image" src={festival.image} alt={festival.alt} loading="lazy" />
+	</div>
+	<div class="card-body">
+		<span class="festival-date">{festival.date}</span>
+		<p class="card-kicker">{festival.category}</p>
+		<h3>{festival.name}</h3>
+		<p>{festival.description}</p>
+	</div>
+</article>

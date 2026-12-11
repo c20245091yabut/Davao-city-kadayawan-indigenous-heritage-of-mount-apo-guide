@@ -1,0 +1,24 @@
+---
+interface Props {
+	id?: string;
+	eyebrow?: string;
+	title: string;
+	description?: string;
+	muted?: boolean;
+}
+
+const { id, eyebrow, title, description, muted = false } = Astro.props;
+---
+
+<section id={id} class:list={['section', muted && 'section-muted']}>
+	<div class="container">
+		<div class="section-heading reveal">
+			<div>
+				{eyebrow && <p class="eyebrow">{eyebrow}</p>}
+				<h2>{title}</h2>
+			</div>
+			{description && <p>{description}</p>}
+		</div>
+		<slot />
+	</div>
+</section>
