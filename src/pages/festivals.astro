@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/festivals.js';
+---
+
+<BaseLayout
+	title="Festivals & Cultural Calendar | Davao City Guide"
+	description="Explore Davao City’s festival calendar, cultural celebrations, and respectful visitor tips."
+>
+	<PageHeader
+		eyebrow="The city in celebration"
+		title="Gather, celebrate, give thanks."
+		description="Davao’s annual calendar brings communities together. Dates and programmes change, so check the latest announcements from event organizers."
+		image="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=2000&q=85"
+		imageAlt="A crowd gathered for a colorful outdoor festival"
+	/>
+	<section class="section">
+		<div class="container">
+			<p class="catalog-intro reveal">
+				These celebrations represent different communities and traditions. For Indigenous cultural events, prioritize community-led programming and follow the protocols shared by hosts.
+			</p>
+			<div class="festival-grid">
+				{festivals.map((festival) => <FestivalCard festival={festival} />)}
+			</div>
+			<p class="form-note" style="margin-top: 1.2rem">
+				Calendar descriptions are general. Confirm the current year’s dates, public access, and event etiquette with official local announcements.
+			</p>
+		</div>
+	</section>
+	<section class="section section-muted">
+		<div class="container">
+			<div class="section-heading reveal">
+				<div>
+					<p class="eyebrow">Visitor etiquette</p>
+					<h2>Celebrate with care.</h2>
+				</div>
+				<p>Respect for people and place makes a better visit for everyone.</p>
+			</div>
+			<div class="etiquette-grid">
+				<article class="etiquette-card reveal">
+					<span aria-hidden="true">01</span>
+					<h3>Ask before you photograph</h3>
+					<p>Get permission before taking portraits, especially during ceremonies or community gatherings.</p>
+				</article>
+				<article class="etiquette-card reveal">
+					<span aria-hidden="true">02</span>
+					<h3>Follow the host’s lead</h3>
+					<p>Some practices, objects, and spaces may be private or sacred. Observe signs and listen to event stewards.</p>
+				</article>
+				<article class="etiquette-card reveal">
+					<span aria-hidden="true">03</span>
+					<h3>Leave no trace</h3>
+					<p>Bring reusable essentials, use waste bins, and take extra care in protected mountain and forest areas.</p>
+				</article>
+			</div>
+		</div>
+	
+	</section>
+</BaseLayout>

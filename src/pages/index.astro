@@ -1,16 +1,96 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { landmarks } from '../data/landmarks.js';
+import { festivals } from '../data/festivals.js';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Davao City Kadayawan Indigenous Heritage & Mount Apo Guide"
+	description="A thoughtful guide to Davao City’s living cultures, landmarks, Kadayawan, and Mount Apo."
+>
+	<section class="hero" aria-labelledby="home-title">
+		<img
+			class="hero-image"
+			src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2200&q=90"
+			alt="Mountain ridges rising above a forested landscape"
+			fetchpriority="high"
+		/>
+		<div class="hero-content">
+			<p class="eyebrow">Mindanao · Philippines</p>
+			<h1 id="home-title">Davao<span>in every season.</span></h1>
+			<p class="hero-copy">
+				Discover a city shaped by living Indigenous cultures, generous landscapes, and the enduring presence of Mount Apo.
+			</p>
+			<div class="hero-actions">
+				<a class="button" href="/landmarks">Explore the guide <span aria-hidden="true">→</span></a>
+				<a class="button button-secondary" href="/visit">Plan your visit</a>
+			</div>
+		</div>
+		<p class="hero-note">Davao City · 7°04′N 125°36′E</p>
+	</section>
+
+	<Section eyebrow="A place of many stories" title="Rooted in place. Alive with culture.">
+		<div class="overview-grid reveal">
+			<div>
+				<p class="overview-intro">
+					Davao City sits between the Davao Gulf and the foothills of Mount Apo, the Philippines’ highest mountain. Its identity is carried by many communities—including Indigenous peoples whose cultures are living, diverse, and distinctly their own.
+				</p>
+			</div>
+			<div class="overview-side">
+				<p>
+					This guide is an invitation to explore with care: learn the context behind landmarks, look for community-led cultural experiences, and check local guidance before heading into protected landscapes.
+				</p>
+				<div class="stat-row" aria-label="Guide highlights">
+					<div class="stat"><strong>6</strong><span>Landmarks to explore</span></div>
+					<div class="stat"><strong>4</strong><span>Annual celebrations</span></div>
+				</div>
+			</div>
+		</div>
+	</Section>
+
+	<Section
+		id="highlights"
+		eyebrow="Begin exploring"
+		title="Landmarks with a sense of place."
+		description="From the city’s historic heart to the mountain landscapes beyond, start with these three notable stops."
+		muted
+	>
+		<div class="card-grid">
+			{landmarks.slice(0, 3).map((landmark, index) => <LandmarkCard landmark={landmark} index={index} />)}
+		</div>
+		<div style="margin-top: 1.8rem">
+			<a class="button button-secondary" href="/landmarks">See all landmarks <span aria-hidden="true">→</span></a>
+		</div>
+	</Section>
+
+	<Section
+		eyebrow="Gather & celebrate"
+		title="A calendar shaped by community."
+		description="Explore the city’s seasonal celebrations, and confirm dates and event details with local organizers before travelling."
+	>
+		<div class="festival-grid">
+			{festivals.slice(0, 3).map((festival) => <FestivalCard festival={festival} />)}
+		</div>
+		<div style="margin-top: 1.8rem">
+			<a class="button button-secondary" href="/festivals">Explore festivals <span aria-hidden="true">→</span></a>
+		</div>
+	</Section>
+
+	<section class="section section-muted">
+		<div class="container page-split">
+			<div class="section-copy reveal">
+				<p class="eyebrow">Travel thoughtfully</p>
+				<h2>Curiosity is a good place to start.</h2>
+			</div>
+			<div class="section-copy reveal">
+				<p>
+					Cultural traditions are not performances on demand. Listen to community guidance, ask before photographing people, and choose experiences led and welcomed by the communities themselves.
+				</p>
+				<a class="button" href="/visit">Prepare for your visit <span aria-hidden="true">→</span></a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

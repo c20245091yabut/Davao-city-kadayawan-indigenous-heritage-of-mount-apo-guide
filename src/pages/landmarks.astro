@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks.js';
+---
+
+<BaseLayout
+	title="Landmarks & Heritage | Davao City Guide"
+	description="Explore six heritage, conservation, and nature highlights in and around Davao City."
+>
+	<PageHeader
+		eyebrow="Places & perspectives"
+		title="Landmarks of Davao."
+		description="Explore the city’s historic heart, its conservation work, and the landscapes that shape the wider region."
+		image="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85"
+		imageAlt="Sunlight filtering through lush tropical forest"
+	/>
+	<section class="section">
+		<div class="container">
+			<p class="catalog-intro reveal">
+				Use these notes as a starting point, not a substitute for current visitor guidance. Opening hours, access, and travel conditions can change; please check directly before setting out.
+			</p>
+			<div class="card-grid">
+				{landmarks.map((landmark, index) => <LandmarkCard landmark={landmark} index={index} />)}
+			</div>
+		</div>
+	</section>
+	<section class="section section-muted">
+		<div class="container page-split">
+			<div class="section-copy reveal">
+				<p class="eyebrow">Beyond the city</p>
+				<h2>Mount Apo is a living landscape.</h2>
+			</div>
+			<div class="section-copy reveal">
+				<p>
+					Mount Apo is sacred to Indigenous peoples and protected for its remarkable biodiversity. Trekking routes, permits, and access protocols are managed locally and may close without notice.
+				</p>
+				<p>Contact the relevant local government and Indigenous community authorities before planning a climb.</p>
+				<a class="button button-secondary" href="/visit">Read visitor guidance <span aria-hidden="true">→</span></a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

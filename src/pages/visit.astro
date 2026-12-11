@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout
+	title="Visitor Guide | Davao City Kadayawan & Mount Apo Guide"
+	description="Practical starting points for getting to Davao City, choosing when to visit, and planning a respectful trip."
+>
+	<PageHeader
+		eyebrow="Plan with care"
+		title="Your visit, thoughtfully planned."
+		description="A few practical starting points for exploring Davao City and the wider Mount Apo region."
+		image="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=2000&q=85"
+		imageAlt="Davao-inspired city architecture beneath a bright sky"
+	/>
+	<section class="section">
+		<div class="container">
+			<div class="section-heading reveal">
+				<div>
+					<p class="eyebrow">Before you go</p>
+					<h2>Useful things to know.</h2>
+				</div>
+				<p>Details below are a general guide; confirm current routes and opening hours with official providers.</p>
+			</div>
+			<div class="visit-grid">
+				<article class="info-card reveal">
+					<p class="card-kicker">Getting here</p>
+					<h3>Arrive in Davao</h3>
+					<p>
+						Davao International Airport (Francisco Bangoy) serves domestic and selected international routes. From the airport, use authorized taxis or app-based transport; travel time to central Davao varies with traffic.
+					</p>
+				</article>
+				<article class="info-card reveal">
+					<p class="card-kicker">When to visit</p>
+					<h3>Choose your season</h3>
+					<p>
+						Davao is a year-round destination. August is the Kadayawan season and March includes Araw ng Dabaw events; expect busier accommodation and changing schedules. For Mount Apo, check seasonal trail closures and weather first.
+					</p>
+				</article>
+				<article class="info-card reveal">
+					<p class="card-kicker">Visitor assistance</p>
+					<h3>Tourism information</h3>
+					<p>
+						The Davao City Tourism Operations Office is the right place to confirm current city visitor information. Government office hours are generally weekdays, 8:00 a.m.–5:00 p.m., excluding holidays; verify current hours and contact details before visiting.
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+	<section class="section section-muted">
+		<div class="container form-wrap">
+			<div class="form-intro reveal">
+				<p class="eyebrow">Visitor desk</p>
+				<h2 class="section-copy">Have a question?</h2>
+				<p>
+					Use the inquiry form layout to share what you’re planning or leave feedback about this guide. For current permits, schedules, or access arrangements, please contact official local offices and event organizers directly.
+				</p>
+				<p class="form-note">
+					This guide is an independent educational resource and is not an official city tourism website.
+				</p>
+			</div>
+			<ContactForm />
+		</div>
+	</section>
+</BaseLayout>
