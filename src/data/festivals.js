@@ -6,7 +6,7 @@ export const festivals = [
 		description:
 			'Davao’s annual celebration of thanksgiving, abundance, and the city’s diverse living cultures. Indigenous communities are cultural knowledge holders and participants—not a backdrop. Look for community-led programming and follow event guidance.',
 		image:
-			'https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1100&q=85',
+			'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaczED6Hd3nHZqt1DqfpO2m5aHp-NYPUfHor5CrimhyA&s=10',
 		alt: 'Colorful festival crowd celebrating together',
 	},
 	{
@@ -16,7 +16,7 @@ export const festivals = [
 		description:
 			'Davao City’s founding-anniversary season brings public gatherings, cultural presentations, and community activities across the city.',
 		image:
-			'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=85',
+			'https://images.openai.com/static-rsc-4/Ke7ATAPdkJIjoxK75kN6cve3XgJRiT5UfB4qxI99QjiPb28PbdYkAZNvz8EhmWDmXSdiix5wRoq5KXRqPDqQ_psI2rSFW9TtILXFcZpoYsdLpjgUxVHhE5RSYfIdQAa8DAZrdHc6bn41waE5I_zt_Zt0c13XMx0H5d2hm8ElA5mXDnxiLllhBqqIF_EtBchQ?purpose=fullsize',
 		alt: 'People gathered at an outdoor city celebration',
 	},
 	{
@@ -36,7 +36,7 @@ export const festivals = [
 		description:
 			'A Lunar New Year gathering recognized in the city’s multicultural calendar. Public events and dates change each year.',
 		image:
-			'https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=1100&q=85',
+			'https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSgnmF32YIsz2zmLdQLijMAr2QqLdRJD-sEd3uhALGI6a730IKs',
 		alt: 'Red lanterns hanging above a city street',
 	},
 ];

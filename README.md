@@ -17,15 +17,16 @@ The local development server is available at `http://localhost:4321`.
 
 ```sh
 npm run build
-npm run preview
 ```
+
+With the Vercel adapter enabled, test locally with `npm run dev` and verify production output with `npm run build`. Deploy through Vercel to exercise the serverless contact endpoint.
 
 ## Pages
 
 - `/` — destination overview and featured highlights
 - `/landmarks` — six heritage, conservation, and nature highlights
 - `/festivals` — annual celebrations and visitor etiquette
-- `/visit` — practical visitor information and an accessible inquiry form layout
+- `/visit` — practical visitor information and a Resend-powered inquiry form
 
 ## Project structure
 
@@ -39,10 +40,15 @@ src/
   styles/      Tailwind entry point, design tokens, and site styles
 ```
 
-## Notes
+## Contact form setup
 
-The inquiry form is a front-end demonstration and does not send messages. Visitor schedules, access, permits, and festival dates can change; confirm them with official local sources. The guide is an independent educational resource and is not an official city tourism website.
+1. Create a Resend account and a sending API key. The `onboarding@resend.dev` test sender can only deliver to the email address registered to that Resend account.
+2. Copy `.env.example` to `.env` and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL`. Keep `.env` private; it is ignored by Git.
+3. Restart the dev server after changing `.env`, then run `npm run dev`. Without valid credentials, submissions safely redirect to `/error`.
+4. On Vercel, add both values under Project Settings → Environment Variables, then redeploy.
+
+The server validates all form fields and quietly ignores honeypot submissions. Visitor schedules, access, permits, and festival dates can change; confirm them with official local sources. The guide is an independent educational resource and is not an official city tourism website.
 
 ## Deployment
 
-Deploy the repository with Vercel’s Astro preset or the Vercel CLI. No server adapter is required for the static guide.
+Deploy the repository with Vercel’s Astro preset or the Vercel CLI. The Vercel adapter is required for the server-side contact endpoint.
